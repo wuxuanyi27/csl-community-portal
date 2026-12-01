@@ -14,9 +14,9 @@ export function Notice({ children }: { children: ReactNode }) {
 }
 
 export function Placeholder({ title, detail }: { title: string; detail: string }) {
-  return <><PageTitle title={title} /><section className="card"><h2>�������� �� ��δʵ��</h2><p>{detail}</p></section></>
+  return <><PageTitle title={title} /><section className="card"><h2>后续功能 · 暂未实现</h2><p>{detail}</p></section></>
 }
 
 export function MissingPage({ consoleArea = false }: { consoleArea?: boolean }) {
-  return <><PageTitle title="�Ҳ������ҳ��" /><Action to={consoleArea ? '/organizer' : '/'}>����{consoleArea ? '����̨' : '��ҳ'}</Action></>
+  return <><PageTitle title="找不到这个页面" /><Action to={consoleArea ? '/organizer' : '/'}>返回{consoleArea ? '工作台' : '首页'}</Action></>
 }

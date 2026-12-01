@@ -1,33 +1,33 @@
 # CSL Community Portal
 
-������Ȥ�о�����Chinese Sexuality Lab����������ͼ���������Ļ��Ӫƽ̨��V0.1.0 �ǿɽ����Ĵ�ǰ��ԭ�ͣ�����֯���ڲ�չʾ�����ۡ�
+华人性趣研究所（Chinese Sexuality Lab）面向西雅图华人社区的活动运营平台。V0.1.0 是可交互的纯前端原型，供组织者内部展示和讨论。
 
-## ��������
+## 本地运行
 
-��Ҫ Node.js 20.19+ �� 22.12+ ����֧�ְ汾�� npm��
+需要 Node.js 20.19+ 或 22.12+ 的受支持版本及 npm。
 
 ```sh
 npm install
 npm run dev
 ```
 
-���ն���ʾ�ĵ�ַ�������Ż�λ�� `/`����ͨ����������֯�� Demo������ `/organizer`��
+打开终端显示的地址。公众门户位于 `/`，可通过顶部「组织者 Demo」进入 `/organizer`。
 
 ```sh
 npm run build
 npm run preview
 ```
 
-��������ִ�� TypeScript ���ͼ�飬������ `dist/`����̬�й�ʱ��������Դ·�������� `index.html`����֧�� React Router ·��ֱ�
+构建会先执行 TypeScript 类型检查，再生成 `dist/`。静态托管时，将非资源路径回退至 `index.html`，以支持 React Router 路由直达。
 
 ## V0.1.0
 
-����顢ģ�ⱨ��������Ͷ�塢��༭��ʾ��������˿ɲ��������ڱ���ʹ��Ԥ��ʾ��������̨״ֻ̬�ڵ�ǰҳ�������ڼ䱣�����ڴ棬ˢ�º����á����ڡ��������ǡ���Ϊ׼���Լ���̨��ģ�鶼�ж�����ڣ���ʵ�ֹ�����ҳ���б�����
+活动详情、模拟报名、匿名投稿、活动编辑和示例报名审核可操作。公众表单使用预设示例。工作台状态只在当前页面运行期间保存在内存，刷新后重置。关于、加入我们、行为准则以及后台各模块都有独立入口，待实现功能在页面中标明。
 
-- `src/layouts/` ���������������֡�
-- `src/pages/` �������ҳ�档
-- `src/components/` ��Ź��������
-- `src/data/` ���й���Ʒ���İ���������ʾ�������뽻��״̬���������ݽ�����Դ������滻��
-- `src/types.ts` ����ԭ��ʹ�õ����ͣ�`src/styles.css` ���й��� Tailwind �������ʽ��
+- `src/layouts/` 放置两个独立布局。
+- `src/pages/` 存放两端页面。
+- `src/components/` 存放共享组件。
+- `src/data/` 集中管理品牌文案、导航、示例数据与交互状态。后续数据接入可以从这里替换。
+- `src/types.ts` 定义原型使用的类型，`src/styles.css` 集中管理 Tailwind 主题和样式。
 
-��Ʒ�߽�� [PRODUCT.md](docs/PRODUCT.md)��·��ͼ�� [ROADMAP.md](docs/ROADMAP.md)���汾��¼�� [CHANGELOG.md](CHANGELOG.md)��
+产品边界见 [PRODUCT.md](docs/PRODUCT.md)，路线图见 [ROADMAP.md](docs/ROADMAP.md)，版本记录见 [CHANGELOG.md](CHANGELOG.md)。
