@@ -27,4 +27,26 @@ Demo 使用示例数据。公众表单只接受预设选项，演示编辑和审
 - 使用未登录会话访问生产域名并确认拦截，再用已授权会话确认页面可用。
 - 查看 Vercel 项目的 Git 连接和生产分支追踪，确认 main 提交可触发部署。
 
-当前状态为已准备部署配置。部署地址、构建结果和浏览器验收在 Vercel 项目连接后记录。
+## 生产验收 · 2026-12-21（太平洋时间）
+
+正式地址为 https://cnsexlab.com。Vercel Production 部署 `CB5Tut8NuKoukY9VYucKhdUAhjT2` 显示 Ready，来源为 GitHub `main` 的 `9ca99f1a0990f3caeed221e58d3e4e8da20d2b01`。构建日志显示成功安装依赖，`tsc --noEmit && vite build` 成功，Vite 6.4.6 生成 `dist/`，Vercel 构建完成。日志有 npm 配置项 cache-dir 和 esbuild 安装脚本相关警告。
+
+| 主机 | Vercel | HTTPS 请求结果 |
+| --- | --- | --- |
+| cnsexlab.com | Valid Configuration · Production | 200 |
+| www.cnsexlab.com | Valid Configuration | 307 → 主站 → 200 |
+| cnsexlab.org | Valid Configuration | 307 → 主站 → 200 |
+| www.cnsexlab.org | Valid Configuration | 307 → 主站 → 200 |
+| csl-community-portal.vercel.app | Production | 200 |
+
+三条别名均以 `/events?acceptance=1` 请求验证，Location 精确为 `https://cnsexlab.com/events?acceptance=1`。跟随跳转成功到达 200，未观察到循环。`www.cnsexlab.org` 在后台早期显示 Generating SSL Certificate，后续该提示消失。`cnsexlab.org` 早期请求出现 TLS 握手或证书主机名错误，后续通过 HTTPS 并返回预期跳转。
+
+Windows 首次探测无法访问证书吊销服务。随后用 `curl.exe --ssl-revoke-best-effort -sS -I -L --max-redirs 3 "<URL>"` 验证链与主机名并读取响应。严格的在线吊销查询及证书有效期明细待验证。
+
+Cloudflare 记录由账号持有人确认，两个 zone 的 @ 和 www 均为 DNS only、TTL Auto 的 CNAME，指向 `d3506ab0c337794a.vercel-dns-017.com`。独立向 Google Public DNS 的 `https://dns.google/resolve?name=<hostname>&type=<type>` 查询确认两个 apex 的 A 记录、两个 www 的准确 CNAME 目标及目标 A 记录。样本返回 `64.29.17.1`、`216.198.79.1` 或 `64.29.17.65`、`216.198.79.65`。未发现最终 AAAA，两个 apex 的 NS 都为 `lakas.ns.cloudflare.com` 和 `nancy.ns.cloudflare.com`。直接向权威服务器查询及 TXT 检查待验证。
+
+Chrome 直达并刷新 `/`、`/events/talk-about-sex/register`、`/organizer/registrations` 和 `/organizer/events/talk-about-sex/edit` 均成功。活动浏览、模拟报名、匿名投稿、组织者面板、活动编辑保存及刷新重置、模拟通过及拒绝均完成操作。在 390 × 844 视口完成活动浏览和报名，并进入组织者 Dashboard。报名完成页宽度和文档滚动宽度均为 390 px。
+
+项目后台显示 Vercel Authentication 的范围为 Standard Protection。无凭证 HTTP 探测可访问主站及 `vercel.app` 项目域名，生产部署专属生成地址返回 302。该 302 的登录目标和已授权用户访问专属生成地址待验证。
+
+本地 `git fetch` 无法写入 `.git/FETCH_HEAD`，本地历史同步待有元数据写权限的环境完成。
