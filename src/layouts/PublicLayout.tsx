@@ -11,14 +11,13 @@ export function PublicLayout() {
           <Link className="brand" to="/"><strong>{brand.mark}</strong><span>{brand.name}</span></Link>
           <nav className="public-nav" aria-label="公众导航">
             {publicNav.map(item => <NavLink key={item.path} to={item.path} end={item.path === '/'}>{item.label}</NavLink>)}
-            <Link className="console-link" to="/organizer">组织者 Demo</Link>
           </nav>
         </div>
       </header>
       <main className="wrap public-main" id="main"><Outlet /></main>
       <footer className="site-footer">
         <div className="wrap footer-inner">
-          <div><strong>{brand.englishName} · {brand.city}</strong><p>内部讨论原型 · 所有示例操作仅用于演示。</p></div>
+          <div><strong>{brand.englishName} · {brand.city}</strong></div>
           <nav className="actions" aria-label="社区链接"><Link to="/join">加入我们</Link><Link to="/guidelines">社区行为准则</Link></nav>
         </div>
       </footer>

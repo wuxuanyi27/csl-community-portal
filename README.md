@@ -1,6 +1,6 @@
 # CSL Community Portal
 
-华人性趣研究所（Chinese Sexuality Lab）面向西雅图华人社区的活动运营平台。V0.1.0 是可交互的纯前端原型，供组织者内部展示和讨论。
+华人性趣研究所（Chinese Sexuality Lab）面向西雅图华人社区的活动运营平台。V0.2.0 支持真实活动展示、报名入口和往期归档。近期运营通过现有第三方工具交付，长期独立推进后端、数据库、用户和权限系统。
 
 ## 本地运行
 
@@ -11,9 +11,10 @@ npm install
 npm run dev
 ```
 
-打开终端显示的地址。公众门户位于 `/`，可通过顶部「组织者 Demo」进入 `/organizer`。
+打开终端显示的地址。公众门户位于 `/`，组织者原型通过 `/organizer` 访问。
 
 ```sh
+npm run typecheck
 npm run build
 npm run preview
 ```
@@ -22,9 +23,17 @@ npm run preview
 
 ## Vercel Demo
 
-Vercel 使用 GitHub 的 `main` 分支构建并部署静态原型。配置、访问保护和验收步骤见 [部署文档](docs/DEPLOYMENT.md)。
+Vercel 使用 GitHub 的 `main` 分支构建并部署静态站点。配置、访问保护和验收步骤见 [部署文档](docs/DEPLOYMENT.md)。
 
-## V0.1.0
+## 维护公开活动
+
+- 在 [src/data/events.ts](src/data/events.ts) 的 `publicEvents` 新增活动。使用唯一编号和固定 slug，填写带 UTC 偏移的起止时间及 IANA 时区。旧活动的 slug 保持稳定。
+- 在该活动的 `resources` 中维护 `registration` 的表单 URL。网页直接链接到表单，报名记录和讲座前问卷由 Google Forms 处理。
+- 截止日期按活动公告显示。需要关闭报名时，由组织者将 `registrationStatus` 设为 `closed`，并在自己的表单中同步管理接收状态。
+- 到达 `endAt` 后，活动自动进入往期列表，原详情 URL 保留，报名入口关闭。也可继续保留已结束活动的公开配置用于归档。
+- 后续可让 Google Sheets 维护结构化数据、Google Docs 维护活动介绍与回顾。目前通过 TypeScript 配置发布。
+
+## V0.1.0 原型
 
 活动详情、模拟报名、匿名投稿、活动编辑和示例报名审核可操作。公众表单使用预设示例。工作台状态只在当前页面运行期间保存在内存，刷新后重置。关于、加入我们、行为准则以及后台各模块都有独立入口，待实现功能在页面中标明。
 

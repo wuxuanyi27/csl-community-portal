@@ -11,8 +11,8 @@ import { AboutPage, EventDetailPage, EventsPage, GuidelinesPage, HomePage, JoinP
 import './styles.css'
 
 function Portal() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const { pathname, hash } = useLocation()
+  useEffect(() => { if (hash) document.getElementById(hash.slice(1))?.scrollIntoView(); else window.scrollTo(0, 0) }, [pathname, hash])
 
   return (
     <Routes>
@@ -20,9 +20,7 @@ function Portal() {
         <Route index element={<HomePage />} />
         <Route path="events" element={<EventsPage />} />
         <Route path="events/:eventId" element={<EventDetailPage />} />
-        <Route path="events/:eventId/register" element={<RegistrationPage />} />
         <Route path="resources" element={<ResourcesPage />} />
-        <Route path="submit" element={<SubmissionPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="join" element={<JoinPage />} />
         <Route path="guidelines" element={<GuidelinesPage />} />
@@ -30,6 +28,8 @@ function Portal() {
       </Route>
       <Route path="organizer" element={<OrganizerLayout />}>
         <Route index element={<DashboardPage />} />
+        <Route path="demo/events/:eventId/register" element={<RegistrationPage />} />
+        <Route path="demo/submit" element={<SubmissionPage />} />
         <Route path="events" element={<ManageEventsPage />} />
         <Route path="events/:eventId/edit" element={<EditEventPage />} />
         <Route path="registrations" element={<ManageRegistrationsPage />} />
