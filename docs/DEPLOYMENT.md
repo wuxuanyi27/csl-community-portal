@@ -4,6 +4,14 @@
 
 使用 GitHub 仓库 `wuxuanyi27/csl-community-portal` 的 `main` 作为 Vercel Production Branch。导入已有仓库，Root Directory 保持仓库根目录。Vite 使用 `npm run build` 执行 TypeScript 类型检查及生产构建，输出至 `dist/`。环境变量留空。`vercel.json` 将直达和刷新子路由的请求重写至 `index.html`，由 React Router 渲染相应页面。
 
+## V0.2.0 活动验收
+
+- 从功能分支的 Vercel Preview 打开首页、活动列表和 `/events/004-polyamory`，刷新详情页验证静态回退。
+- 在 320、390 和 1440 px 检查首页、列表和详情。390 × 844 首屏应完整显示主报名按钮，时间、人数与截止日期应在按钮前。
+- 模拟活动时区的截止日当天、次日及活动结束状态。关闭报名后永久详情 URL 仍可直达及刷新，结束后移入往期列表。
+- 测试剪贴板成功和失败反馈，以及系统浏览器访问指引。核对既有 Google Forms 链接。表单接收状态、地点及报名确认方式由组织者发布前核实。
+- 核实组织者原型可通过 `/organizer` 访问，公众导航以实际运营页面为主。以下 V0.1.0 验收记录为历史快照。
+
 ## 内部访问
 
 内部体验使用 Vercel Authentication 的 All Deployments 范围覆盖预览和生产 URL。这是托管层访问控制。通过授权的组织者仍可在同一个 Demo 内切换公众门户和组织者工作台。

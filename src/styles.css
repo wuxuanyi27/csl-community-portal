@@ -110,3 +110,24 @@
 @media (max-width: 380px) {
   .hero h1 { font-size: clamp(1.65rem, 8.8vw, 2.1rem); }
 }
+
+@layer components {
+  .portal-hero { @apply block pt-4 pb-0 md:pt-7; }
+  .portal-hero .hero-copy { @apply mb-0; }
+  .event-card { @apply bg-blush; }
+  .event-card-info { @apply my-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted; }
+  .event-list-section { @apply mb-8 scroll-mt-4; }
+  .event-list-section > h2 { @apply mb-3; }
+  .event-facts { @apply grid gap-3 sm:grid-cols-2; }
+  .event-registration-facts { @apply gap-y-2; }
+  .event-registration-facts dt { @apply inline mr-2; }
+  .event-registration-facts dd { @apply inline; }
+  .event-registration-facts > div:first-child { @apply sm:col-span-2; }
+  .event-facts dt { @apply font-semibold; }
+  .event-facts dd { @apply text-muted; }
+  .event-topics { @apply space-y-5; }
+  .event-topics h3 { @apply mb-2 text-base; }
+  .registration-fallback { @apply mt-4 text-sm; }
+  .registration-fallback summary { @apply cursor-pointer text-clay; }
+  .registration-fallback input { @apply w-full; }
+}

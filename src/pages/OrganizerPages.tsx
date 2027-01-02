@@ -25,7 +25,7 @@ export function DashboardPage() {
 export function ManageEventsPage() {
   const { events } = useDemo()
   return <>
-    <PageTitle title="活动管理"><p>编辑示例活动的名称、日期与报名模式。更改会同步显示在公众端。</p></PageTitle>
+    <PageTitle title="活动管理"><p>编辑示例活动的名称、日期与报名模式。更改仅在当前组织者 Demo 会话中生效，刷新后恢复示例数据。公开活动由独立的活动配置维护。</p></PageTitle>
     <div className="card table-card">
       <table>
         <thead><tr><th scope="col">活动</th><th scope="col">日期</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead>
