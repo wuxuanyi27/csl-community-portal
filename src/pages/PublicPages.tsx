@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Action, MissingPage, Notice, PageTitle, Placeholder } from '../components/ui'
 import { EventCard } from '../components/EventCard'
@@ -6,8 +6,23 @@ import { brand, sampleResponses, topics } from '../data/demo'
 import { useDemo } from '../data/DemoProvider'
 import { deadlineDate, eventDate, eventTime, hasEnded, publicEvents, registrationResource, type EventResource } from '../data/events'
 
+function useEventClock() {
+  const [now, setNow] = useState(Date.now)
+  useEffect(() => {
+    const refresh = () => setNow(Date.now())
+    const interval = window.setInterval(refresh, 1000)
+    window.addEventListener('focus', refresh)
+    return () => {
+      window.clearInterval(interval)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [])
+  return now
+}
+
 export function HomePage() {
-  const next = publicEvents.filter(event => !hasEnded(event))
+  const now = useEventClock()
+  const next = publicEvents.filter(event => !hasEnded(event, now))
     .sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt))[0]
 
   return <>
@@ -20,7 +35,7 @@ export function HomePage() {
     </section>
     <section className="home-section">
       <div className="section-heading"><h2>下一次见面</h2><Link to="/events">查看全部活动</Link></div>
-      {next ? <EventCard event={next} /> : <p>暂无即将举办的活动。</p>}
+      {next ? <EventCard event={next} now={now} /> : <p>暂无即将举办的活动。</p>}
       <p className="mt-4"><Link to="/events#past-events">浏览往期活动</Link></p>
     </section>
     <section className="home-section"><h2>我们聊些什么？</h2>
@@ -30,7 +45,7 @@ export function HomePage() {
 }
 
 export function EventsPage() {
-  const now = Date.now()
+  const now = useEventClock()
   const sorted = [...publicEvents].sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt))
   const upcoming = sorted.filter(event => !hasEnded(event, now))
   const past = sorted.filter(event => hasEnded(event, now)).reverse()
@@ -38,27 +53,27 @@ export function EventsPage() {
     <PageTitle title="活动中心"><p>了解 CSL 的近期活动和往期档案。</p></PageTitle>
     <section className="event-list-section">
       <h2>即将举办</h2>
-      {upcoming.length ? <div className="card-grid">{upcoming.map(event => <EventCard key={event.id} event={event} />)}</div> : <p>暂无即将举办的活动。</p>}
+      {upcoming.length ? <div className="card-grid">{upcoming.map(event => <EventCard key={event.id} event={event} now={now} />)}</div> : <p>暂无即将举办的活动。</p>}
     </section>
     <section className="event-list-section" id="past-events">
       <h2>往期活动</h2>
-      {past.length ? <div className="card-grid">{past.map(event => <EventCard key={event.id} event={event} />)}</div> : <p>暂无已发布的往期活动档案。</p>}
+      {past.length ? <div className="card-grid">{past.map(event => <EventCard key={event.id} event={event} now={now} />)}</div> : <p>暂无已发布的往期活动档案。</p>}
     </section>
   </>
 }
 
 function RegistrationLink({ resource }: { resource: EventResource }) {
-  const [copied, setCopied] = useState(false)
+  const [feedback, setFeedback] = useState('')
+  const linkField = useRef<HTMLInputElement>(null)
 
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(resource.url)
-      setCopied(true)
+      setFeedback('链接已复制。')
     } catch {
-      setCopied(false)
-      const field = document.getElementById('registration-url') as HTMLInputElement | null
-      field?.focus()
-      field?.select()
+      setFeedback('自动复制失败。请长按或选中报名链接，手动复制。')
+      linkField.current?.focus()
+      linkField.current?.select()
     }
   }
 
@@ -67,42 +82,49 @@ function RegistrationLink({ resource }: { resource: EventResource }) {
     <details className="registration-fallback">
       <summary>无法打开表单？复制报名链接</summary>
       <div className="form-stack">
+        <p className="mt-2">如果在微信等 App 内无法打开，请从右上角菜单选择「在浏览器打开」，或把报名链接粘贴到 Safari 或 Chrome 的地址栏。</p>
         <label htmlFor="registration-url">报名链接
-          <input id="registration-url" type="url" value={resource.url} readOnly onFocus={event => event.currentTarget.select()} />
+          <input id="registration-url" ref={linkField} type="url" value={resource.url} readOnly onFocus={event => event.currentTarget.select()} />
         </label>
         <button className="button secondary mt-2" type="button" onClick={copyLink}>复制链接</button>
-        <span role="status" className="ml-3">{copied ? '链接已复制' : ''}</span>
+        <p role="status" className="mt-2">{feedback}</p>
       </div>
     </details>
   </>
 }
 
 export function EventDetailPage() {
+  const now = useEventClock()
   const { eventId } = useParams()
   const event = publicEvents.find(item => item.slug === eventId)
   if (!event) return <MissingPage />
 
-  const registration = registrationResource(event)
-  const ended = hasEnded(event)
+  const registration = registrationResource(event, now)
+  const ended = hasEnded(event, now)
 
   return <>
     <Link to="/events">返回活动列表</Link>
     <PageTitle title={event.title}>
       <p lang="en">{event.titleEn}</p>
       <p className="meta"><span>第 {event.id} 期</span><span>{ended ? '往期活动' : '即将举办'}</span></p>
-      <p>{event.description}</p>
     </PageTitle>
     <section className="card prose-card event-details">
-      <h2>活动信息</h2>
-      <dl className="event-facts">
+      <h2>活动与报名</h2>
+      <dl className="event-facts event-registration-facts">
         <div><dt>时间</dt><dd><time dateTime={event.startAt}>{eventDate(event)} · {eventTime(event)}</time></dd></div>
+        <div><dt>人数限制</dt><dd>{event.capacity} 人</dd></div>
+        <div><dt>报名截止</dt><dd><time dateTime={event.registrationDeadline}>{deadlineDate(event)}</time>（西雅图时间）</dd></div>
+      </dl>
+      {registration ? <RegistrationLink resource={registration} /> : <Notice>{ended ? '活动已结束。' : '目前报名已关闭。'}</Notice>}
+    </section>
+    <section className="card prose-card">
+      <h2>活动信息</h2>
+      <p>{event.description}</p>
+      <dl className="event-facts">
         <div><dt>地点</dt><dd>{event.location}{event.locationConfirmed ? '' : '（暂定）'}</dd></div>
         <div><dt>活动形式</dt><dd>{event.format}</dd></div>
-        <div><dt>人数限制</dt><dd>{event.capacity} 人</dd></div>
-        <div><dt>报名截止</dt><dd><time dateTime={event.registrationDeadline}>{deadlineDate(event)}</time></dd></div>
       </dl>
       <p>{event.participation}</p>
-      {registration ? <RegistrationLink resource={registration} /> : <Notice>{ended ? '活动已结束。' : '目前报名已关闭。'}</Notice>}
     </section>
     <section className="card prose-card">
       <h2>嘉宾</h2>

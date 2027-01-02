@@ -119,6 +119,10 @@
   .event-list-section { @apply mb-8 scroll-mt-4; }
   .event-list-section > h2 { @apply mb-3; }
   .event-facts { @apply grid gap-3 sm:grid-cols-2; }
+  .event-registration-facts { @apply gap-y-2; }
+  .event-registration-facts dt { @apply inline mr-2; }
+  .event-registration-facts dd { @apply inline; }
+  .event-registration-facts > div:first-child { @apply sm:col-span-2; }
   .event-facts dt { @apply font-semibold; }
   .event-facts dd { @apply text-muted; }
   .event-topics { @apply space-y-5; }

@@ -103,8 +103,12 @@ export function hasEnded(event: PublicEvent, now = Date.now()) {
   return Date.parse(event.endAt) <= now
 }
 
-export function registrationResource(event: PublicEvent) {
-  if (hasEnded(event) || event.registrationStatus !== 'open') return undefined
+export function registrationResource(event: PublicEvent, now = Date.now()) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: event.timezone, year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(now)
+  const localDate = ['year', 'month', 'day'].map(unit => parts.find(part => part.type === unit)?.value).join('-')
+  if (hasEnded(event, now) || event.registrationStatus !== 'open' || localDate > event.registrationDeadline) return undefined
   return event.resources?.find(resource => resource.type === 'registration')
 }
 
