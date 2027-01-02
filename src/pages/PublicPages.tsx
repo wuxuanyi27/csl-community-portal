@@ -1,73 +1,8 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Action, MissingPage, Notice, PageTitle, Placeholder } from '../components/ui'
-import { EventCard } from '../components/EventCard'
-import { brand, sampleResponses, topics } from '../data/demo'
+import { brand, sampleResponses } from '../data/demo'
 import { useDemo } from '../data/DemoProvider'
-
-export function HomePage() {
-  const { events } = useDemo()
-  const next = events.filter(event => event.status === '即将举办')
-    .sort((first, second) => first.date.localeCompare(second.date))[0]
-
-  return (
-    <>
-      <section className="hero">
-        <div>
-          <p className="eyebrow">{brand.englishName} · {brand.city}</p>
-          <h1>{brand.slogan[0]}<br />{brand.slogan[1]}</h1>
-          <p className="hero-copy">关于身体、身份、欲望、关系，以及我们自己。你可以表达，也可以只是倾听。</p>
-          <div className="actions"><Action to="/events">探索近期活动</Action><Action to="/about" secondary>认识 CSL</Action></div>
-        </div>
-        <div className="hero-art" aria-hidden="true">
-          <span className="circle circle-earth" /><span className="circle circle-leaf" /><span className="circle circle-rose" />
-          <span className="orbit orbit-forward" /><span className="orbit orbit-back" />
-        </div>
-      </section>
-      <section className="home-section">
-        <div className="section-heading"><h2>下一次见面</h2><Link to="/events">查看全部活动</Link></div>
-        {next ? <EventCard event={next} /> : <p>暂无即将举办的活动。</p>}
-      </section>
-      <section className="home-section"><h2>我们聊些什么？</h2>
-        <ul className="topic-grid">{topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
-      </section>
-      <section className="card invitation"><h2>有什么是你一直想聊的？</h2><Action to="/submit">匿名分享你的想法</Action></section>
-    </>
-  )
-}
-
-export function EventsPage() {
-  const { events } = useDemo()
-  return <>
-    <PageTitle title="活动中心"><p>看看接下来有哪些活动，也可以浏览过往的讨论主题。</p></PageTitle>
-    <div className="card-grid">{events.map(event => <EventCard key={event.id} event={event} />)}</div>
-  </>
-}
-
-export function EventDetailPage() {
-  const { eventId } = useParams()
-  const { events } = useDemo()
-  const event = events.find(item => item.id === eventId)
-  if (!event) return <MissingPage />
-
-  return <>
-    <Link to="/events">返回活动列表</Link>
-    <PageTitle title={event.title}>
-      <p className="meta"><time dateTime={event.date}>{event.date}</time><span>{brand.city}</span><span>{event.status}</span></p>
-      <p>{event.description}</p>
-    </PageTitle>
-    <section className="card prose-card">
-      <h2>活动安排</h2>
-      <p>活动类别 · {event.category}</p>
-      <p>报名方式 · {event.mode}</p>
-      <p>具体时间、地点及场次待组织者确认。</p>
-      <p>你可以自由选择表达或倾听。参加前可阅读<Link to="/guidelines">社区行为准则</Link>草案。</p>
-      {event.status === '即将举办' && event.mode !== '无需报名'
-        ? <Action to={'/events/' + event.id + '/register'}>模拟报名</Action>
-        : <Notice>{event.status === '已结束' ? '活动已结束。' : '这场活动无需报名。'}</Notice>}
-    </section>
-  </>
-}
 
 function DemoForm({ title, eventTitle, options, back }: { title: string; eventTitle?: string; options: string[]; back: string }) {
   const [submitted, setSubmitted] = useState(false)
@@ -128,7 +63,7 @@ export function AboutPage() {
 }
 
 export function JoinPage() {
-  return <><Placeholder title="加入我们" detail="志愿者招募与联系渠道待组织者确认。你可以先浏览示例活动，了解社区聚会的主题。" /><Action to="/events">浏览活动</Action></>
+  return <><Placeholder title="加入我们" detail="志愿者招募与联系渠道待组织者确认。你可以先浏览活动，了解社区聚会的主题。" /><Action to="/events">浏览活动</Action></>
 }
 
 export function GuidelinesPage() {

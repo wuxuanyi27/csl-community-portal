@@ -7,12 +7,16 @@ import { modulePreviews } from './data/navigation'
 import { OrganizerLayout } from './layouts/OrganizerLayout'
 import { PublicLayout } from './layouts/PublicLayout'
 import { DashboardPage, EditEventPage, ManageEventsPage, ManageRegistrationsPage, PermissionsPage } from './pages/OrganizerPages'
-import { AboutPage, EventDetailPage, EventsPage, GuidelinesPage, HomePage, JoinPage, RegistrationPage, ResourcesPage, SubmissionPage } from './pages/PublicPages'
+import { AboutPage, GuidelinesPage, JoinPage, ResourcesPage } from './pages/PublicPages'
+import { HomePage, EventsPage, EventDetailPage } from './pages/Events'
 import './styles.css'
 
 function Portal() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (hash === '#past') document.getElementById('past')?.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
 
   return (
     <Routes>
@@ -20,9 +24,7 @@ function Portal() {
         <Route index element={<HomePage />} />
         <Route path="events" element={<EventsPage />} />
         <Route path="events/:eventId" element={<EventDetailPage />} />
-        <Route path="events/:eventId/register" element={<RegistrationPage />} />
         <Route path="resources" element={<ResourcesPage />} />
-        <Route path="submit" element={<SubmissionPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="join" element={<JoinPage />} />
         <Route path="guidelines" element={<GuidelinesPage />} />

@@ -1,8 +1,6 @@
 export const publicNav = [
   { path: '/', label: '首页' },
   { path: '/events', label: '活动' },
-  { path: '/resources', label: '内容与资源' },
-  { path: '/submit', label: '匿名投稿' },
   { path: '/about', label: '关于 CSL' },
 ]
 

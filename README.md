@@ -1,37 +1,19 @@
-# CSL Community Portal
+# CSL Community Portal · V0.2.0
 
-华人性趣研究所（Chinese Sexuality Lab）面向西雅图华人社区的活动运营平台。V0.1.0 是可交互的纯前端原型，供组织者内部展示和讨论。
+华人性趣研究所（Chinese Sexuality Lab）的西雅图社区活动门户。短期用静态页面和现有第三方工具支持每两周左右一次的活动，长期独立规划自有平台，详见[路线图](docs/ROADMAP.md)。
 
 ## 本地运行
 
-需要 Node.js 20.19+ 或 22.12+ 的受支持版本及 npm。
+使用 Node.js 20.19+ 或 22.12+ 的受支持版本及 npm。运行 `npm install`、`npm run dev`。用 `npm run build` 执行 TypeScript 检查和生产构建，随后用 `npm run preview` 检查构建结果。
 
-```sh
-npm install
-npm run dev
-```
+首页展示最近一场尚未结束的活动。`/events` 按时间展示活动，第四期永久地址为 `/events/004-polyamory`。静态托管需将非资源路径回退至 index.html，见 [Vercel 配置与历史验收](docs/DEPLOYMENT.md)。组织者演示仍可通过 `/organizer` 访问，使用独立示例数据，不管理真实活动。
 
-打开终端显示的地址。公众门户位于 `/`，可通过顶部「组织者 Demo」进入 `/organizer`。
+## 新增与维护活动
 
-```sh
-npm run build
-npm run preview
-```
+1. 在 [src/data/events.ts](src/data/events.ts) 的 publicEvents 数组复制一条记录，设置唯一 id（如 005）和永久 slug。替换中英文标题、介绍、参与方式、嘉宾、议程、形式、地点及容量。地点确认后改 locationConfirmed 为 true。只发布已确认可公开的资料。
+2. startAt 和 endAt 使用带 UTC 偏移的 ISO 时间，timezone 使用 IANA 名称。注意西雅图冬季 -08:00、夏季 -07:00。registrationDeadline 只填 YYYY-MM-DD，页面仅展示日期。
+3. 在 resources 中修改 registration 项的 url、provider 和 title。只使用面向参与者的公开链接。第四期报名与问卷共用同一份 Google Forms。网站不接收提交、不读取回答、不统计人数。禁止提交参与者信息、回应表格或管理链接到仓库。
+4. 组织者在表单端控制实际收件，同时将 registrationStatus 改为 open 或 closed 并重新部署。关闭网站入口不会关闭外部表单。活动结束后浏览器按 endAt 自动归档，隐藏报名入口。保留记录及 slug 即可维持原网址。
+5. 构建后检查首页、列表、详情直达与刷新、手机布局及外链目标。通过 PR 审阅后再发布。
 
-构建会先执行 TypeScript 类型检查，再生成 `dist/`。静态托管时，将非资源路径回退至 `index.html`，以支持 React Router 路由直达。
-
-## Vercel Demo
-
-Vercel 使用 GitHub 的 `main` 分支构建并部署静态原型。配置、访问保护和验收步骤见 [部署文档](docs/DEPLOYMENT.md)。
-
-## V0.1.0
-
-活动详情、模拟报名、匿名投稿、活动编辑和示例报名审核可操作。公众表单使用预设示例。工作台状态只在当前页面运行期间保存在内存，刷新后重置。关于、加入我们、行为准则以及后台各模块都有独立入口，待实现功能在页面中标明。
-
-- `src/layouts/` 放置两个独立布局。
-- `src/pages/` 存放两端页面。
-- `src/components/` 存放共享组件。
-- `src/data/` 集中管理品牌文案、导航、示例数据与交互状态。后续数据接入可以从这里替换。
-- `src/types.ts` 定义原型使用的类型，`src/styles.css` 集中管理 Tailwind 主题和样式。
-
-产品边界见 [PRODUCT.md](docs/PRODUCT.md)，路线图见 [ROADMAP.md](docs/ROADMAP.md)，版本记录见 [CHANGELOG.md](CHANGELOG.md)。
+另见[产品方向](docs/PRODUCT.md)与[版本记录](CHANGELOG.md)。
